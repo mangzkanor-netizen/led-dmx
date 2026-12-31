@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LEDDMX-00 controller</title>
+<title>LEDDMX controller</title>
 <style>
 :root{color-scheme:light dark}
 body{font:16px system-ui,sans-serif;max-width:420px;margin:auto;padding:16px}
@@ -14,7 +14,7 @@ h2{font-size:1.1rem;margin:24px 0 8px}
 </style>
 </head>
 <body>
-<h1>LEDDMX-00</h1>
+<h1>LEDDMX</h1>
 <button id="connect">Connect</button>
 <p id="status" role="status">Close the LED LAMP app first.</p>
 <button data-power="3">Turn on</button>
@@ -60,7 +60,7 @@ $('connect').onclick = async () => {
   if (!navigator.bluetooth) return say('Open this page in Chrome over https.');
   try {
     const device = await navigator.bluetooth.requestDevice({
-      filters: [{ namePrefix: 'LEDDMX-00' }], optionalServices: [0xFFE0]
+      filters: [{ namePrefix: 'LEDDMX-' }], optionalServices: [0xFFE0]
     });
     device.addEventListener('gattserverdisconnected', () => {
       ch = null; clearInterval(timer); say('Disconnected. Tap Connect.');
